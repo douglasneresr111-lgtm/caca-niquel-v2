@@ -28,7 +28,7 @@ body{background:var(--bg);color:var(--txt);font-family:Arial,sans-serif;display:
 button:focus-visible{outline:3px solid #ffe600}
 #fala{position:absolute;left:4%;right:4%;bottom:3%;background:#fff;color:#c0106a;border:.6cqw solid #ff3d9a;border-radius:4cqw;padding:2cqw;font-weight:900;font-size:4cqw;text-align:center}
 #fala:empty{display:none}
-.fixo{opacity:1}
+.luz.fixo{opacity:1!important}
 .moeda{left:45%;top:43%;width:7cqw;height:7cqw;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff6b0,#ffc400 55%,#a86b00);border:.5cqw solid #ffe566;color:#8a5200;font:900 4cqw/6cqw Arial;text-align:center;pointer-events:none;z-index:5}
 </style></head><body>
 <div id="wrap"><div id="m">
@@ -47,7 +47,7 @@ const cx=[24,131,237,343,450,556,662,769],cy=[128,240,352,466,580,695,809];
 const pos=[...cx.map(x=>[x,128]),...[1,2,3,4,5].map(i=>[769,cy[i]]),...[...cx].reverse().map(x=>[x,809]),...[5,4,3,2,1].map(i=>[24,cy[i]])];
 const ids='W,4,Q50,Q,Q25,E,3,5,2,2,*,3,6,6,4,K,E,K,3,5,5,A,A,*,3,4'.split(',');
 /* chance total de cada carta (%): ajuste aqui para o jogo ficar mais fácil ou difícil */
-const chance={Q:.37,Q50:.19,Q25:.62,K:1.43,A:1.92,2:2.85,4:2.85,5:3.78,6:5.7,3:11.41,'*':20,W:2.5,E:46.38}; /* E = casas vazias */
+const chance={Q:.37,Q50:.19,Q25:.62,K:1.43,A:1.92,2:2.85,4:2.85,5:3.78,6:5.7,3:11.41,'*':46.38,W:2.5,E:20}; /* * = carinha (perde), E = corações (giro ao contrário) */
 const casas=ids.map((id,i)=>{
   const c=id==='W'?-2:id==='*'?-1:id==='E'?-3:nomes.indexOf(id[0]);
   const d=document.createElement('div');d.className='luz';
@@ -132,8 +132,8 @@ function girar(){
 function girarUma(fim,dir,base,extra){
   rodar(fim,dir,base,()=>{
     if(casas[fim].c===-2)return coringa();
-    if(casas[fim].c===-1&&!extra){
-      msg('Carinha! Volta extra ao contrário');
+    if(casas[fim].c===-3&&!extra){
+      msg('Coração! Volta extra ao contrário');
       return setTimeout(()=>girarUma(sortear([fim]),-1,48,true),900);
     }
     fechar(premioDe(fim));
@@ -144,7 +144,7 @@ function coringa(){
   (function livre(){
     msg(`Coroa! Giro ${n+1} de 7`);
     const f=sortear(usadas);
-    rodar(f,1,48,()=>{
+    rodar(f,n%2?-1:1,48,()=>{
       usadas.push(f);casas[f].el.classList.add('fixo');
       soma+=premioDe(f);$('premio').textContent=soma;
       setTimeout(++n<7?livre:()=>fechar(soma),700);
@@ -160,7 +160,7 @@ function sortear(fora){
 }
 const apagar=()=>casas.forEach(c=>c.el.classList.remove('on','r1','r2'));
 function rodar(fim,dir,base,depois){
-  const passos=base+(dir*(fim-atual)+2*casas.length)%casas.length;let p=0;
+  const passos=Math.round(base/casas.length)*casas.length+(dir*(fim-atual)+2*casas.length)%casas.length;let p=0;
   (function passo(){
     apagar();
     atual=(atual+dir+casas.length)%casas.length;
