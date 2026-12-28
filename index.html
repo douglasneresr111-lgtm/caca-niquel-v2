@@ -2,24 +2,24 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Caça-níquel das cartas</title>
 <style>
-:root{color-scheme:light dark;--bg:#101a45;--txt:#fff;box-sizing:border-box;padding:calc(8px + env(safe-area-inset-top,0px)) 8px calc(8px + env(safe-area-inset-bottom,0px));height:100%}
+:root{color-scheme:light dark;--bg:#000;--txt:#fff;box-sizing:border-box;padding:calc(8px + env(safe-area-inset-top,0px)) 8px calc(8px + env(safe-area-inset-bottom,0px));height:100%}
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{height:100%}
 body{background:var(--bg);color:var(--txt);font-family:Arial,sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;user-select:none;-webkit-user-select:none;touch-action:manipulation;overflow:hidden}
 #wrap{flex:1;min-height:0;width:100%;display:flex;align-items:center;justify-content:center;container-type:size}
-#m{position:relative;width:min(100cqw,49.04cqh);aspect-ratio:693/1413;container-type:inline-size;background:url(assets/placa.webp) 0 0/100% 100%}
+#m{position:relative;width:min(100cqw,79.91cqh);aspect-ratio:895/1120;container-type:inline-size;background:url(assets/placa.webp) 0 0/100% 100%}
 #m>*{position:absolute}
-.led{display:flex;align-items:center;justify-content:center;font:900 8.7cqw/1 'Arial Black',Arial;color:#ffe600;top:3.6%;height:4.7%;width:22.4%}
-#pic{left:18%;width:63.6%;top:17%;height:34.8%;overflow:hidden}
+.led{display:flex;align-items:center;justify-content:center;font:900 6.5cqw/1 'Arial Black',Arial;color:#ffe600;top:3.9%;height:6.2%;width:35.8%}
+#pic{left:15.9%;width:68.3%;top:22.4%;height:48.2%;overflow:hidden}
 #pic img{position:absolute;inset:0;width:100%;height:100%}
 #pic .moca{object-fit:contain;object-position:bottom}
 .luz{border:.8cqw solid #e00000;background:rgba(255,0,0,.38);box-shadow:0 0 3cqw 1cqw rgba(255,0,0,.8);opacity:0;pointer-events:none}
 .luz.on{opacity:1}
 .luz.on.r1{opacity:.6}
 .luz.on.r2{opacity:.3}
-.bet{border:0;background:transparent;height:16.4%;width:17.3%;cursor:pointer}
+.bet{border:0;background:transparent;height:13.7%;width:10.8%;cursor:pointer}
 .bet:active{background:rgba(255,255,255,.4)}
-.bet b{position:absolute;bottom:0;left:0;right:0;height:13%;display:flex;align-items:center;justify-content:center;color:#fff;font-size:5.5cqw}
+.bet b{position:absolute;bottom:0;left:0;right:0;height:13%;display:flex;align-items:center;justify-content:center;color:#fff;font-size:3.6cqw}
 #msg{min-height:1.2em;font-weight:700;font-size:15px;text-align:center}
 #bar{display:flex;gap:10px;width:min(100%,520px);}
 #bar button{border:3px solid #fff;border-radius:40px;font:900 18px 'Arial Black',Arial;color:#fff;padding:13px;cursor:pointer}
@@ -32,8 +32,8 @@ button:focus-visible{outline:3px solid #ffe600}
 .moeda{left:45%;top:43%;width:7cqw;height:7cqw;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff6b0,#ffc400 55%,#a86b00);border:.5cqw solid #ffe566;color:#8a5200;font:900 4cqw/6cqw Arial;text-align:center;pointer-events:none;z-index:5}
 </style></head><body>
 <div id="wrap"><div id="m">
-<div class="led" id="premio" style="left:3.9%">0</div>
-<div class="led" id="cred" style="left:74%">100</div>
+<div class="led" id="premio" style="left:3%">0</div>
+<div class="led" id="cred" style="left:61.3%">100</div>
 <div id="pic"><img class="moca" id="moca" src="assets/parada.webp" alt="Personagem"><div id="fala"></div></div>
 </div></div>
 <div id="msg" aria-live="polite">Toque nas cartas para apostar</div>
@@ -41,25 +41,26 @@ button:focus-visible{outline:3px solid #ffe600}
 <script>
 const STILL="assets/parada.webp",DANCE="assets/dancando.webp";
 const $=i=>document.getElementById(i),m=$('m');
-const nomes=['Q','K','A','2','4','5','6','3'],paga=[100,40,30,20,20,15,10,5],bx=[80,171,261,351,442,533,623,714];
+const nomes=['Q','K','A','2','4','5','6','3'],paga=[100,40,30,20,20,15,10,5];
 /* casas no sentido horário: [carta, multiplicador, peso]; carta -1 = carinha */
-const cx=[111,204,298,390,484,577,669],cy=[149,256,360,463,567,671,773];
-const pos=[...cx.map(x=>[x,149]),...[1,2,3,4,5].map(i=>[668,cy[i]]),...[...cx].reverse().map(x=>[x,773]),...[5,4,3,2,1].map(i=>[111,cy[i]])];
-const ids='W,4,Q50,Q,Q25,3,5,2,2,*,3,6,6,4,K,K,3,5,5,A,A,*,3,4'.split(',');
+const cx=[24,131,237,343,450,556,662,769],cy=[128,240,352,466,580,695,809];
+const pos=[...cx.map(x=>[x,128]),...[1,2,3,4,5].map(i=>[769,cy[i]]),...[...cx].reverse().map(x=>[x,809]),...[5,4,3,2,1].map(i=>[24,cy[i]])];
+const ids='W,4,Q50,Q,Q25,E,3,5,2,2,*,3,6,6,4,K,E,K,3,5,5,A,A,*,3,4'.split(',');
 /* chance total de cada carta (%): ajuste aqui para o jogo ficar mais fácil ou difícil */
-const chance={Q:.6,Q50:.3,Q25:1,K:2.3,A:3.1,2:4.6,4:4.6,5:6.1,6:9.2,3:18.4,'*':47.3,W:2.5};
+const chance={Q:.37,Q50:.19,Q25:.62,K:1.43,A:1.92,2:2.85,4:2.85,5:3.78,6:5.7,3:11.41,'*':20,W:2.5,E:46.38}; /* E = casas vazias */
 const casas=ids.map((id,i)=>{
-  const c=id==='W'?-2:id==='*'?-1:nomes.indexOf(id[0]);
+  const c=id==='W'?-2:id==='*'?-1:id==='E'?-3:nomes.indexOf(id[0]);
   const d=document.createElement('div');d.className='luz';
   const [x,y]=pos[i];
-  d.style.cssText=`left:${(x-90)/6.93}%;top:${(y-25)/14.13}%;width:13.1%;height:7.15%`;
+  d.style.cssText=`left:${x/8.95}%;top:${y/11.2}%;width:11.3%;height:9.46%`;
   m.appendChild(d);
   return{el:d,c,mult:id.length>1?+id.slice(1):paga[c],peso:chance[id]/ids.filter(v=>v===id).length};
 });
 let cred=100,apostas=Array(8).fill(0),girando=false,pago=false,atual=0;
+const bx2=[14,124,234,344,454,564,674,784];
 const botoes=nomes.map((n,i)=>{
-  const b=document.createElement('button');b.className='bet';b.style.left=(79+(bx[i]-(i<4?66:437))*1.45)/6.93+'%';
-  b.style.top=(889+(i<4?0:276))/14.13+'%';
+  const b=document.createElement('button');b.className='bet';b.style.left=bx2[i]/8.95+'%';
+  b.style.top='84.8%';
   b.setAttribute('aria-label','Apostar na carta '+n);b.innerHTML='<b></b>';
   b.onclick=()=>{
     if(girando)return;
@@ -159,13 +160,13 @@ function sortear(fora){
 }
 const apagar=()=>casas.forEach(c=>c.el.classList.remove('on','r1','r2'));
 function rodar(fim,dir,base,depois){
-  const passos=base+(dir*(fim-atual)+48)%24;let p=0;
+  const passos=base+(dir*(fim-atual)+2*casas.length)%casas.length;let p=0;
   (function passo(){
     apagar();
-    atual=(atual+dir+24)%24;
+    atual=(atual+dir+casas.length)%casas.length;
     const f=passos-(++p),rastro=f>6?3:f>2?2:1;
     for(let j=0;j<Math.min(rastro,p);j++){
-      const l=casas[(atual-dir*j+24)%24].el.classList;l.add('on');if(j)l.add('r'+j);
+      const l=casas[(atual-dir*j+casas.length)%casas.length].el.classList;l.add('on');if(j)l.add('r'+j);
     }
     tecla([0,2,4,7,9,12,14,16][p%8]);
     if(f>0)setTimeout(passo,f<14?70+(14-f)**2*2:45);else depois();
