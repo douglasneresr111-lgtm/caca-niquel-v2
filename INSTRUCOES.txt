@@ -1,0 +1,12 @@
+PROJETO ANDROID - CACA-NIQUEL DAS CARTAS
+
+Este projeto mantém o jogo original em HTML/CSS/JavaScript e o abre em um WebView Android.
+
+Para gerar o APK pelo GitHub:
+1. Envie todo o conteúdo desta pasta para a raiz de um repositório GitHub.
+2. Abra a aba Actions.
+3. Selecione "Gerar APK" e clique em "Run workflow" (ou faça um push na branch main).
+4. Ao terminar, abra a execução e baixe o artefato "caca-niquel-apk".
+5. Dentro dele estará app-debug.apk.
+
+O jogo usa apenas créditos fictícios, sem dinheiro real.
