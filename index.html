@@ -47,7 +47,7 @@ const cx=[24,131,237,343,450,556,662,769],cy=[128,240,352,466,580,695,809];
 const pos=[...cx.map(x=>[x,128]),...[1,2,3,4,5].map(i=>[769,cy[i]]),...[...cx].reverse().map(x=>[x,809]),...[5,4,3,2,1].map(i=>[24,cy[i]])];
 const ids='W,4,Q50,Q,Q25,E,3,5,2,2,*,3,6,6,4,K,E,K,3,5,5,A,A,*,3,4'.split(',');
 /* chance total de cada carta (%): ajuste aqui para o jogo ficar mais fácil ou difícil */
-const chance={Q:.37,Q50:.19,Q25:.62,K:1.43,A:1.92,2:2.85,4:2.85,5:3.78,6:5.7,3:11.41,'*':46.38,W:2.5,E:20}; /* * = carinha (perde), E = corações (giro ao contrário) */
+const chance={Q:0.414,Q50:0.2126,Q25:0.6938,K:1.6001,A:2.1485,2:3.1891,4:3.1891,5:4.2298,6:6.3782,3:12.7676,'*':40,W:2.7975,E:22.3797}; /* * = carinha (perde), E = corações (giro ao contrário) */
 const casas=ids.map((id,i)=>{
   const c=id==='W'?-2:id==='*'?-1:id==='E'?-3:nomes.indexOf(id[0]);
   const d=document.createElement('div');d.className='luz';
@@ -151,7 +151,7 @@ function coringa(){
     });
   })();
 }
-const premioDe=i=>casas[i].c<0?0:apostas[casas[i].c]*casas[i].mult;
+const premioDe=i=>{const c=casas[i].c;if(c<0)return 0;const bonusBase=(c===0&&(casas[i].mult===50||casas[i].mult===25))?paga[c]:0;return bonusBase+apostas[c]*casas[i].mult;};
 function sortear(fora){
   const peso=(c,i)=>fora.includes(i)?0:c.peso;
   let r=Math.random()*casas.reduce((a,c,i)=>a+peso(c,i),0),f=0;
